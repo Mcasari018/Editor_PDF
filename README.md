@@ -37,8 +37,8 @@ Para poder ejecutar este proyecto en tu entorno local, asegúrate de tener [Node
 
 1. **Clona el repositorio**
    ```bash
-   git clone https://github.com/tu-usuario/editor-pdf.git
-   cd editor-pdf
+   git clone https://github.com/Mcasari018/Editor_PDF.git
+   cd Editor_PDF
    ```
 
 2. **Instala las dependencias**
