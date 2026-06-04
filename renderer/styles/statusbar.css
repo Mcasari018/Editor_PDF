@@ -1,0 +1,46 @@
+/* ════════════════════════════════════════════════════════════════════════
+   statusbar.css — Barra de estado inferior
+   ════════════════════════════════════════════════════════════════════════ */
+
+.statusbar {
+  height: var(--statusbar-h);
+  background: var(--bg-statusbar);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.status-left,
+.status-center,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.status-center { justify-content: center; }
+.status-right  { justify-content: flex-end; }
+
+.status-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.status-sep {
+  color: var(--border-strong);
+  font-size: .7rem;
+}
+
+#status-modified {
+  color: var(--accent-orange);
+  font-weight: 500;
+}

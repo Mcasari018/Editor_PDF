@@ -1,0 +1,503 @@
+/* ════════════════════════════════════════════════════════════════════════
+   PDF EDITOR — main.css  (variables, reset, layout, tema claro/oscuro)
+   ════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Variables del tema oscuro (default) ─────────────────────────────── */
+:root {
+  /* Superficies */
+  --bg-app:         #1e1e2e;
+  --bg-titlebar:    #181825;
+  --bg-menubar:     #1e1e2e;
+  --bg-toolbar:     #252535;
+  --bg-sidebar:     #1a1a28;
+  --bg-viewer:      #13131f;
+  --bg-statusbar:   #181825;
+  --bg-page:        #ffffff;
+  --bg-dropdown:    #2a2a3e;
+  --bg-modal:       #252535;
+  --bg-modal-overlay: rgba(0,0,0,.65);
+  --bg-hover:       rgba(255,255,255,.07);
+  --bg-active:      rgba(144,132,209,.2);
+  --bg-selected:    rgba(144,132,209,.35);
+  --bg-input:       rgba(255,255,255,.06);
+
+  /* Texto */
+  --text-primary:   #cdd6f4;
+  --text-secondary: #9399b2;
+  --text-muted:     #6c7086;
+  --text-title:     #b4befe;
+  --text-on-accent: #ffffff;
+
+  /* Acento */
+  --accent:         #89b4fa;
+  --accent-hover:   #a6c8ff;
+  --accent-red:     #e06c75;
+  --accent-green:   #98c379;
+  --accent-yellow:  #f5c518;
+  --accent-orange:  #e5973a;
+
+  /* Bordes */
+  --border:         rgba(255,255,255,.08);
+  --border-strong:  rgba(255,255,255,.15);
+
+  /* Sombras */
+  --shadow-sm:      0 2px 8px rgba(0,0,0,.35);
+  --shadow-md:      0 4px 20px rgba(0,0,0,.45);
+  --shadow-lg:      0 8px 40px rgba(0,0,0,.6);
+
+  /* Dimensiones fijas */
+  --titlebar-h:     34px;
+  --menubar-h:      26px;
+  --toolbar-h:      48px;
+  --statusbar-h:    26px;
+  --sidebar-w:      200px;
+  --sidebar-min-w:  120px;
+  --sidebar-max-w:  340px;
+
+  /* Tipografía */
+  --font:           'Inter', system-ui, sans-serif;
+  --fs-xs:          .72rem;
+  --fs-sm:          .8rem;
+  --fs-base:        .875rem;
+  --fs-md:          1rem;
+  --fs-lg:          1.2rem;
+  --fs-xl:          1.5rem;
+
+  /* Radios */
+  --r-sm:   4px;
+  --r-md:   8px;
+  --r-lg:   12px;
+
+  /* Transiciones */
+  --tr-fast:  .12s ease;
+  --tr-base:  .2s ease;
+  --tr-slow:  .35s ease;
+
+  /* Toast */
+  --toast-bg: #313244;
+}
+
+/* ── Tema claro ──────────────────────────────────────────────────────── */
+.theme-light {
+  --bg-app:         #f0f0f7;
+  --bg-titlebar:    #e0e0ed;
+  --bg-menubar:     #f0f0f7;
+  --bg-toolbar:     #e8e8f5;
+  --bg-sidebar:     #e4e4f0;
+  --bg-viewer:      #d8d8e8;
+  --bg-statusbar:   #e0e0ed;
+  --bg-page:        #ffffff;
+  --bg-dropdown:    #ffffff;
+  --bg-modal:       #ffffff;
+  --bg-modal-overlay: rgba(0,0,0,.4);
+  --bg-hover:       rgba(0,0,0,.06);
+  --bg-active:      rgba(100,80,200,.12);
+  --bg-selected:    rgba(100,80,200,.22);
+  --bg-input:       rgba(0,0,0,.05);
+
+  --text-primary:   #2a2a3e;
+  --text-secondary: #5a5a78;
+  --text-muted:     #8888aa;
+  --text-title:     #4040a0;
+  --text-on-accent: #ffffff;
+
+  --accent:         #5050cc;
+  --accent-hover:   #6060e0;
+  --accent-red:     #c0392b;
+  --accent-green:   #27ae60;
+
+  --border:         rgba(0,0,0,.1);
+  --border-strong:  rgba(0,0,0,.18);
+
+  --shadow-sm:      0 2px 8px rgba(0,0,0,.1);
+  --shadow-md:      0 4px 20px rgba(0,0,0,.15);
+  --shadow-lg:      0 8px 40px rgba(0,0,0,.2);
+
+  --toast-bg: #4a4a7a;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  color: var(--text-primary);
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background var(--tr-slow), color var(--tr-slow);
+}
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+input { font-family: inherit; color: inherit; }
+svg { display: block; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Layout general ──────────────────────────────────────────────────── */
+#app-body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Titlebar personalizada ──────────────────────────────────────────── */
+.titlebar {
+  height: var(--titlebar-h);
+  background: var(--bg-titlebar);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+.titlebar-drag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.titlebar-icon svg { width: 20px; height: 20px; }
+.titlebar-title {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: .02em;
+}
+.titlebar-controls {
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+.titlebar-btn {
+  width: 34px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  color: var(--text-secondary);
+  transition: background var(--tr-fast), color var(--tr-fast);
+}
+.titlebar-btn svg { width: 10px; height: 10px; }
+.titlebar-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.titlebar-btn--close:hover { background: var(--accent-red); color: #fff; }
+
+/* ── Workspace / Visor ───────────────────────────────────────────────── */
+.viewer-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  background: var(--bg-viewer);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Pantalla de bienvenida ──────────────────────────────────────────── */
+.welcome-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  padding: 2rem;
+}
+.welcome-inner {
+  text-align: center;
+  max-width: 520px;
+}
+.welcome-icon svg { width: 80px; height: 80px; margin: 0 auto 1.5rem; }
+.welcome-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: .5rem;
+}
+.welcome-sub {
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+.welcome-actions { margin-bottom: 1rem; }
+.welcome-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.welcome-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+}
+.feature-chip {
+  background: var(--bg-active);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: .3rem .8rem;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+/* ── PDF Container ───────────────────────────────────────────────────── */
+.pdf-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 24px 48px;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ── Página individual ───────────────────────────────────────────────── */
+.pdf-page-wrapper {
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  border-radius: 2px;
+  background: var(--bg-page);
+  flex-shrink: 0;
+  cursor: default;
+}
+.pdf-page-wrapper.page-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pdf-page-wrapper canvas.pdf-canvas {
+  display: block;
+}
+.pdf-page-wrapper canvas.annotation-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  pointer-events: none;
+}
+.pdf-page-wrapper canvas.annotation-canvas.interactive {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.pdf-page-wrapper canvas.annotation-canvas.select-mode {
+  pointer-events: auto;
+  cursor: default;
+}
+
+/* ── Botones primarios ───────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  padding: .65rem 1.4rem;
+  border-radius: var(--r-md);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  transition: background var(--tr-fast), transform var(--tr-fast), box-shadow var(--tr-fast);
+  box-shadow: 0 2px 12px rgba(137,180,250,.25);
+}
+.btn-primary svg { width: 18px; height: 18px; }
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(137,180,250,.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* ── Modales ─────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-modal-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn .15s ease;
+}
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+.modal-box {
+  background: var(--bg-modal);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  width: 680px;
+  max-width: 95vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp .18s ease;
+}
+.modal-box--small { width: 380px; }
+@keyframes slideUp { from { transform:translateY(16px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h2 {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.modal-close {
+  width: 28px; height: 28px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  transition: background var(--tr-fast), color var(--tr-fast);
+}
+.modal-close:hover { background: var(--bg-hover); color: var(--accent-red); }
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* ── Modal atajos ────────────────────────────────────────────────────── */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.shortcut-group h3 {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .75rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--border);
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .3rem 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.shortcut-row span { color: var(--text-primary); }
+kbd {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: .1rem .4rem;
+  font-size: .72rem;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Modal Acerca de ─────────────────────────────────────────────────── */
+.about-content {
+  text-align: center;
+  line-height: 1.7;
+}
+.about-icon svg { width: 60px; height: 60px; margin: 0 auto 1rem; }
+.about-content h3 { font-size: var(--fs-lg); font-weight: 600; margin-bottom: .75rem; }
+.about-content p { color: var(--text-secondary); font-size: var(--fs-sm); margin-bottom: .4rem; }
+
+/* ── Toast ───────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--toast-bg);
+  color: var(--text-primary);
+  padding: .6rem 1.2rem;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 2000;
+  border: 1px solid var(--border-strong);
+  animation: toastIn .2s ease;
+  pointer-events: none;
+  max-width: 400px;
+  text-align: center;
+}
+@keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(8px) } to { opacity:1; transform:translateX(-50%) translateY(0) } }
+
+/* ── Drag-and-drop overlay ───────────────────────────────────────────── */
+body.drag-over .viewer-area::after {
+  content: 'Suelta el PDF aquí';
+  position: absolute;
+  inset: 0;
+  background: rgba(137,180,250,.12);
+  border: 3px dashed var(--accent);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--accent);
+  z-index: 500;
+  pointer-events: none;
+}
+
+/* ── Text editor flotante (herramienta texto) ───────────────────────── */
+.text-editor-overlay {
+  position: absolute;
+  background: transparent;
+  border: 2px dashed var(--accent);
+  border-radius: 2px;
+  min-width: 100px;
+  min-height: 28px;
+  z-index: 200;
+  resize: both;
+  overflow: hidden;
+}
+.text-editor-input {
+  width: 100%;
+  height: 100%;
+  min-height: 28px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font);
+  font-size: 16px;
+  color: #000;
+  resize: none;
+  padding: 2px 4px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+/* ── Handles de selección ────────────────────────────────────────────── */
+.selection-overlay {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  z-index: 100;
+  pointer-events: none;
+}
+.selection-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+}

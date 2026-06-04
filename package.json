@@ -1,0 +1,49 @@
+{
+  "name": "pdf-editor",
+  "version": "1.0.0",
+  "description": "Editor de PDF portátil personal - estilo LibreOffice",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win portable",
+    "build:dir": "electron-builder --win dir"
+  },
+  "keywords": [
+    "pdf",
+    "editor",
+    "electron",
+    "portable"
+  ],
+  "author": "Personal",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.6.82"
+  },
+  "build": {
+    "appId": "com.personal.pdfeditor",
+    "productName": "PDF Editor",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main/**/*",
+      "renderer/**/*",
+      "node_modules/pdfjs-dist/**/*",
+      "node_modules/pdf-lib/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "PDFEditor-${version}-portable.${ext}"
+    }
+  }
+}

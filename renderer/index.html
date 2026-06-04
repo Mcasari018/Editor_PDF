@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Editor de PDF portátil gratuito para uso personal con interfaz profesional" />
+  <title>PDF Editor</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/toolbar.css" />
+  <link rel="stylesheet" href="styles/sidebar.css" />
+  <link rel="stylesheet" href="styles/statusbar.css" />
+</head>
+<body class="theme-dark" id="app-body">
+
+  <!-- ═══════════════════════════════════════════════════════ TITLEBAR ══ -->
+  <div id="titlebar" class="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="2" width="13" height="17" rx="2" fill="#e06c75"/>
+          <path d="M16 2l5 5v12a2 2 0 01-2 2H8" stroke="#c9677a" stroke-width="1.5"/>
+          <path d="M7 10h6M7 13h4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="titlebar-title" id="titlebar-title">PDF Editor</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" id="btn-minimize" title="Minimizar">
+        <svg viewBox="0 0 10 1"><rect y="0" width="10" height="1" fill="currentColor"/></svg>
+      </button>
+      <button class="titlebar-btn" id="btn-maximize" title="Maximizar">
+        <svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <button class="titlebar-btn titlebar-btn--close" id="btn-close" title="Cerrar">
+        <svg viewBox="0 0 10 10"><path d="M0 0L10 10M10 0L0 10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ MENUBAR ══ -->
+  <nav id="menubar" class="menubar" role="menubar">
+    <div class="menu-item" id="menu-archivo">
+      <span>Archivo</span>
+      <div class="menu-dropdown" id="dropdown-archivo">
+        <button class="menu-action" data-action="open" id="menu-open">
+          <svg class="menu-icon" viewBox="0 0 16 16"><path d="M2 3.5A1.5 1.5 0 013.5 2h3.293L8.5 3.707V5h4.5A1.5 1.5 0 0114.5 6.5v7a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 13V3.5z" fill="currentColor" opacity=".8"/></svg>
+          <span>Abrir PDF…</span><kbd>Ctrl+O</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="save" id="menu-save">
+          <svg class="menu-icon" viewBox="0 0 16 16"><path d="M2 2.5A.5.5 0 012.5 2h8.793L13 3.707V13.5a.5.5 0 01-.5.5h-10a.5.5 0 01-.5-.5v-11zm5.5 9.5v-4h3v4h-3z" fill="currentColor"/></svg>
+          <span>Guardar</span><kbd>Ctrl+S</kbd>
+        </button>
+        <button class="menu-action" data-action="saveas" id="menu-saveas">
+          <svg class="menu-icon" viewBox="0 0 16 16"><path d="M2 2.5A.5.5 0 012.5 2h8.793L13 3.707V13.5a.5.5 0 01-.5.5h-10a.5.5 0 01-.5-.5v-11zm5.5 9.5v-4h3v4h-3z" fill="currentColor" opacity=".6"/></svg>
+          <span>Guardar como…</span><kbd>Ctrl+Shift+S</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="export-image" id="menu-export-image">
+          <svg class="menu-icon" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1 10l3.5-3 3 3 2.5-2.5 4 4" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+          <span>Exportar página como imagen…</span>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="close-pdf" id="menu-close-pdf">
+          <span>Cerrar documento</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-item" id="menu-editar">
+      <span>Editar</span>
+      <div class="menu-dropdown" id="dropdown-editar">
+        <button class="menu-action" data-action="undo" id="menu-undo">
+          <svg class="menu-icon" viewBox="0 0 16 16"><path d="M6 4L2 8l4 4V9c3.3 0 5.5 1 7 3.5C12.5 9 11 5.5 6 5.5V4z" fill="currentColor"/></svg>
+          <span>Deshacer</span><kbd>Ctrl+Z</kbd>
+        </button>
+        <button class="menu-action" data-action="redo" id="menu-redo">
+          <svg class="menu-icon" viewBox="0 0 16 16"><path d="M10 4l4 4-4 4V9c-3.3 0-5.5 1-7 3.5C3.5 9 5 5.5 10 5.5V4z" fill="currentColor"/></svg>
+          <span>Rehacer</span><kbd>Ctrl+Y</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="delete-selection" id="menu-delete-sel">
+          <span>Eliminar selección</span><kbd>Supr</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="select-all" id="menu-select-all">
+          <span>Seleccionar todo</span><kbd>Ctrl+A</kbd>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-item" id="menu-ver">
+      <span>Ver</span>
+      <div class="menu-dropdown" id="dropdown-ver">
+        <button class="menu-action" data-action="zoom-in" id="menu-zoom-in">
+          <span>Acercar</span><kbd>Ctrl++</kbd>
+        </button>
+        <button class="menu-action" data-action="zoom-out" id="menu-zoom-out">
+          <span>Alejar</span><kbd>Ctrl+-</kbd>
+        </button>
+        <button class="menu-action" data-action="zoom-fit-width" id="menu-zoom-width">
+          <span>Ajustar al ancho</span>
+        </button>
+        <button class="menu-action" data-action="zoom-fit-page" id="menu-zoom-page">
+          <span>Ajustar página entera</span>
+        </button>
+        <button class="menu-action" data-action="zoom-100" id="menu-zoom-100">
+          <span>Tamaño real (100%)</span><kbd>Ctrl+0</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="toggle-thumbnails" id="menu-toggle-thumbs">
+          <span>Mostrar/ocultar miniaturas</span><kbd>F9</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="toggle-theme" id="menu-toggle-theme">
+          <span>Cambiar tema claro/oscuro</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-item" id="menu-insertar">
+      <span>Insertar</span>
+      <div class="menu-dropdown" id="dropdown-insertar">
+        <button class="menu-action" data-action="tool-text" id="menu-ins-text">
+          <span>Cuadro de texto</span><kbd>T</kbd>
+        </button>
+        <button class="menu-action" data-action="tool-image" id="menu-ins-image">
+          <span>Imagen…</span><kbd>I</kbd>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="insert-blank-page" id="menu-ins-blank">
+          <span>Página en blanco</span>
+        </button>
+        <button class="menu-action" data-action="merge-pdf" id="menu-merge">
+          <span>Fusionar PDF…</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-item" id="menu-paginas">
+      <span>Páginas</span>
+      <div class="menu-dropdown" id="dropdown-paginas">
+        <button class="menu-action" data-action="rotate-cw" id="menu-rotate-cw">
+          <span>Rotar 90° a la derecha</span>
+        </button>
+        <button class="menu-action" data-action="rotate-ccw" id="menu-rotate-ccw">
+          <span>Rotar 90° a la izquierda</span>
+        </button>
+        <div class="menu-separator"></div>
+        <button class="menu-action" data-action="delete-page" id="menu-delete-page">
+          <span>Eliminar página actual</span>
+        </button>
+        <button class="menu-action" data-action="extract-page" id="menu-extract-page">
+          <span>Extraer página a nuevo PDF…</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-item" id="menu-ayuda">
+      <span>Ayuda</span>
+      <div class="menu-dropdown" id="dropdown-ayuda">
+        <button class="menu-action" data-action="shortcuts" id="menu-shortcuts">
+          <span>Atajos de teclado</span><kbd>F1</kbd>
+        </button>
+        <button class="menu-action" data-action="about" id="menu-about">
+          <span>Acerca de PDF Editor</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════ TOOLBAR ══ -->
+  <div id="toolbar" class="toolbar" role="toolbar">
+    <!-- Ficheros -->
+    <div class="toolbar-group">
+      <button class="tb-btn" data-action="open" id="tb-open" title="Abrir PDF (Ctrl+O)">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5A1.5 1.5 0 014.5 4h4.086L10 5.414V7h6A1.5 1.5 0 0117.5 8.5v7A1.5 1.5 0 0116 17H4a1.5 1.5 0 01-1.5-1.5V5.5z" fill="currentColor" opacity=".85"/></svg>
+        <span>Abrir</span>
+      </button>
+      <button class="tb-btn" data-action="save" id="tb-save" title="Guardar (Ctrl+S)" disabled>
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 4.5A1.5 1.5 0 014.5 3h9.086L16 5.414V15.5A1.5 1.5 0 0114.5 17h-10A1.5 1.5 0 013 15.5V4.5z" fill="currentColor" opacity=".8"/><rect x="7" y="12" width="6" height="5" rx="0.5" fill="#1e1e2e"/></svg>
+        <span>Guardar</span>
+      </button>
+    </div>
+
+    <div class="toolbar-separator"></div>
+
+    <!-- Herramientas -->
+    <div class="toolbar-group" id="tool-group">
+      <button class="tb-btn tool-btn active" data-action="tool-select" id="tb-tool-select" title="Selección (S)">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 3l13 7-6 1.5-4 5.5V3z" fill="currentColor"/></svg>
+        <span>Selección</span>
+      </button>
+      <button class="tb-btn tool-btn" data-action="tool-text" id="tb-tool-text" title="Texto (T)">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 5h12v2H4V5zm3 3h6v1H7V8zm-3 3h12v2H4v-2z" fill="none"/><path d="M3 4v2h5.5v10h3V6H17V4H3z" fill="currentColor"/></svg>
+        <span>Texto</span>
+      </button>
+      <button class="tb-btn tool-btn" data-action="tool-highlight" id="tb-tool-highlight" title="Resaltado (H)">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="11" width="14" height="5" rx="1" fill="#f5c518" opacity=".8"/><path d="M5 11V7l5-3 5 3v4" fill="none" stroke="#f5c518" stroke-width="1.2"/></svg>
+        <span>Resaltar</span>
+      </button>
+      <button class="tb-btn tool-btn" data-action="tool-pen" id="tb-tool-pen" title="Lápiz (P)">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M15.586 3.414a2 2 0 010 2.829L7 15l-4 1 1-4 8.757-8.757a2 2 0 012.829 0z" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+        <span>Lápiz</span>
+      </button>
+      <button class="tb-btn tool-btn" data-action="tool-shapes" id="tb-tool-shapes" title="Formas (F)">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="14" cy="14" r="4" stroke="#98c379" stroke-width="1.4" fill="none"/></svg>
+        <span>Formas</span>
+      </button>
+      <button class="tb-btn tool-btn" data-action="tool-redact" id="tb-tool-redact" title="Tachar/Redactar (R)">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="8" width="14" height="4" rx="1" fill="#e06c75" opacity=".8"/><path d="M5 8.5L15 11.5" stroke="#c9677a" stroke-width="0.5"/></svg>
+        <span>Tachar</span>
+      </button>
+      <button class="tb-btn tool-btn" data-action="tool-image" id="tb-tool-image" title="Insertar imagen (I)">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M2 13l4-3.5 3 3 3-3 6 5.5" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="14" cy="8" r="1.5" fill="currentColor" opacity=".7"/></svg>
+        <span>Imagen</span>
+      </button>
+      <div class="toolbar-separator"></div>
+      <button class="tb-btn action-btn" data-action="delete-selection" id="tb-action-delete" title="Borrar seleccionado (Supr)" style="color: var(--accent-red)">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M6 5v12a1 1 0 001 1h6a1 1 0 001-1V5m-4 0V3m0 0a1 1 0 00-1-1H9a1 1 0 00-1 1v2m-3 0h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Borrar</span>
+      </button>
+    </div>
+
+    <div class="toolbar-separator"></div>
+
+    <!-- Sub-opciones de formas -->
+    <div class="toolbar-group" id="shape-options" style="display:none">
+      <button class="tb-btn shape-btn active" data-shape="rect" id="tb-shape-rect" title="Rectángulo">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+      <button class="tb-btn shape-btn" data-shape="circle" id="tb-shape-circle" title="Círculo/Elipse">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+      <button class="tb-btn shape-btn" data-shape="arrow" id="tb-shape-arrow" title="Flecha">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h11m-4-4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tb-btn shape-btn" data-shape="line" id="tb-shape-line" title="Línea">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 17L17 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="toolbar-separator"></div>
+      
+      <!-- Opciones de relleno -->
+      <div class="color-picker-wrap" title="Rellenar forma" style="margin-left:4px">
+        <label style="display:flex; align-items:center; gap:2px; font-size:var(--fs-xs); color:var(--text-muted); cursor:pointer;">
+          <input type="checkbox" id="shape-fill-enable" style="margin:0" /> Relleno:
+        </label>
+        <input type="color" id="shape-fill-color" value="#89b4fa" class="color-input" disabled style="opacity:0.5" />
+      </div>
+
+      <div class="toolbar-separator"></div>
+    </div>
+
+    <!-- Opciones TEXTO (solo visible con herramienta texto) -->
+    <div class="toolbar-group" id="text-options" style="display:none">
+      <div class="color-picker-wrap" title="Color del texto">
+        <label class="color-label" for="text-color">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="margin-right:2px">
+            <path d="M8 2L2 13h3l1.5-3h3L11 13h3L8 2z" fill="currentColor"/>
+            <rect x="2" y="14" width="12" height="2" rx="1" id="text-color-bar" fill="#e06c75"/>
+          </svg>
+        </label>
+        <input type="color" id="text-color" value="#000000" class="color-input" title="Color del texto" />
+      </div>
+      <div class="toolbar-separator"></div>
+
+      <!-- Familia de fuente -->
+      <div class="slider-wrap" title="Tipo de letra" style="margin-right: 4px;">
+        <select id="text-font" class="text-size-input" style="width:105px; padding:2px;">
+          <option value="Helvetica">Helvetica</option>
+          <option value="Times">Times Roman</option>
+          <option value="Courier">Courier</option>
+        </select>
+      </div>
+      <div class="slider-wrap" title="Tamaño de fuente" style="flex-direction:row;align-items:center;gap:4px">
+        <label class="slider-label" for="text-size" style="white-space:nowrap">Tamaño:</label>
+        <input type="number" id="text-size" min="6" max="96" value="16" class="text-size-input" title="Tamaño de fuente" />
+        <span class="slider-val" style="opacity:.5">px</span>
+      </div>
+      <div style="display:flex;gap:3px;align-items:center">
+        <button class="tb-btn icon-only text-format-btn" id="text-bold" title="Negrita" data-format="bold">
+          <svg viewBox="0 0 14 14" fill="none" width="14" height="14"><text x="2" y="12" font-size="12" font-weight="900" fill="currentColor" font-family="serif">B</text></svg>
+        </button>
+        <button class="tb-btn icon-only text-format-btn" id="text-italic" title="Cursiva" data-format="italic">
+          <svg viewBox="0 0 14 14" fill="none" width="14" height="14"><text x="3" y="12" font-size="12" font-style="italic" fill="currentColor" font-family="serif">I</text></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Color y grosor (para lápiz y formas) -->
+    <div class="toolbar-group" id="draw-options">
+      <div class="color-picker-wrap" title="Color">
+        <label class="color-label" for="draw-color">Color:</label>
+        <input type="color" id="draw-color" value="#e06c75" class="color-input" />
+        <button class="tb-btn icon-only" id="btn-eyedropper" title="Copiar color del fondo (Pipeta)" style="margin-left: 2px;">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M14.5 3.5l2 2-8.5 8.5-2.5.5.5-2.5 8.5-8.5z" stroke="currentColor" stroke-width="1.3"/><path d="M12.5 5.5l2 2M4 16h3" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+      </div>
+      <div class="slider-wrap" title="Grosor">
+        <label class="slider-label" for="draw-size">Grosor:</label>
+        <input type="range" id="draw-size" min="1" max="20" value="3" class="size-slider" />
+        <span id="draw-size-val" class="slider-val">3</span>
+      </div>
+      <div class="opacity-wrap" title="Opacidad">
+        <label class="slider-label" for="draw-opacity">Opac:</label>
+        <input type="range" id="draw-opacity" min="10" max="100" value="100" class="size-slider" />
+        <span id="draw-opacity-val" class="slider-val">100%</span>
+      </div>
+    </div>
+
+    <div class="toolbar-separator"></div>
+
+    <!-- Undo / Redo -->
+    <div class="toolbar-group">
+      <button class="tb-btn" data-action="undo" id="tb-undo" title="Deshacer (Ctrl+Z)" disabled>
+        <svg viewBox="0 0 20 20" fill="none"><path d="M7 5L3 9l4 4V10c4.1 0 6.9 1.3 8.7 4.5C15.3 10.7 13 7 7 7V5z" fill="currentColor"/></svg>
+        <span>Deshacer</span>
+      </button>
+      <button class="tb-btn" data-action="redo" id="tb-redo" title="Rehacer (Ctrl+Y)" disabled>
+        <svg viewBox="0 0 20 20" fill="none"><path d="M13 5l4 4-4 4V10c-4.1 0-6.9 1.3-8.7 4.5C4.7 10.7 7 7 13 7V5z" fill="currentColor"/></svg>
+        <span>Rehacer</span>
+      </button>
+    </div>
+
+    <div class="toolbar-separator"></div>
+
+    <!-- Zoom -->
+    <div class="toolbar-group">
+      <button class="tb-btn icon-only" data-action="zoom-out" id="tb-zoom-out" title="Alejar (Ctrl+-)">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M6 9h6M14 14l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <div class="zoom-wrap">
+        <input type="text" id="zoom-input" class="zoom-input" value="100%" title="Zoom actual" />
+      </div>
+      <button class="tb-btn icon-only" data-action="zoom-in" id="tb-zoom-in" title="Acercar (Ctrl++)">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9 6v6M6 9h6M14 14l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tb-btn icon-only" data-action="zoom-fit-width" id="tb-zoom-fit" title="Ajustar al ancho">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h14M3 5l-2 5 2 5M17 5l2 5-2 5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="toolbar-separator"></div>
+
+    <!-- Navegación páginas -->
+    <div class="toolbar-group">
+      <button class="tb-btn icon-only" data-action="prev-page" id="tb-prev-page" title="Página anterior (←)" disabled>
+        <svg viewBox="0 0 20 20" fill="none"><path d="M13 5l-6 5 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="page-nav-wrap">
+        <input type="number" id="page-input" class="page-input" value="1" min="1" title="Página actual" />
+        <span class="page-total" id="page-total">/ 1</span>
+      </div>
+      <button class="tb-btn icon-only" data-action="next-page" id="tb-next-page" title="Página siguiente (→)" disabled>
+        <svg viewBox="0 0 20 20" fill="none"><path d="M7 5l6 5-6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Spacer -->
+    <div class="toolbar-spacer"></div>
+
+    <!-- Tema -->
+    <div class="toolbar-group">
+      <button class="tb-btn icon-only" data-action="toggle-theme" id="tb-toggle-theme" title="Cambiar tema">
+        <svg id="theme-icon-dark" viewBox="0 0 20 20" fill="none"><path d="M10 2a8 8 0 100 16 6 6 0 010-12 8 8 0 000-4z" fill="currentColor" opacity=".8"/></svg>
+        <svg id="theme-icon-light" viewBox="0 0 20 20" fill="none" style="display:none"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ MAIN WORKSPACE ══ -->
+  <div id="workspace" class="workspace">
+
+    <!-- Panel lateral de miniaturas -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span>Páginas</span>
+        <button class="sidebar-close-btn" id="btn-close-sidebar" title="Ocultar panel">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="thumbnails-container" class="thumbnails-container">
+        <div class="no-pdf-msg" id="no-pdf-msg">
+          Abre un PDF para ver las páginas aquí
+        </div>
+      </div>
+    </aside>
+
+    <!-- Resizer entre sidebar y contenido -->
+    <div id="sidebar-resizer" class="sidebar-resizer"></div>
+
+    <!-- Área principal del visor -->
+    <main id="viewer-area" class="viewer-area">
+
+      <!-- Pantalla de bienvenida (sin PDF abierto) -->
+      <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-inner">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="5" width="45" height="60" rx="5" fill="#e06c75" opacity=".15"/>
+              <rect x="15" y="10" width="45" height="60" rx="5" fill="#e06c75" opacity=".25"/>
+              <rect x="20" y="15" width="45" height="60" rx="5" fill="#e06c75" opacity=".7"/>
+              <path d="M30 35h25M30 43h20M30 51h15" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M54 15l11 11H54V15z" fill="#fff" opacity=".4"/>
+            </svg>
+          </div>
+          <h1 class="welcome-title">PDF Editor</h1>
+          <p class="welcome-sub">Editor de PDF gratuito para uso personal</p>
+          <div class="welcome-actions">
+            <button class="btn-primary" data-action="open" id="welcome-open-btn">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5A1.5 1.5 0 014.5 4h4.086L10 5.414V7h6A1.5 1.5 0 0117.5 8.5v7A1.5 1.5 0 0116 17H4a1.5 1.5 0 01-1.5-1.5V5.5z" fill="currentColor"/></svg>
+              Abrir PDF…
+            </button>
+          </div>
+          <p class="welcome-hint">O arrastra un PDF aquí</p>
+          <div class="welcome-features">
+            <div class="feature-chip">📝 Añadir texto</div>
+            <div class="feature-chip">✏️ Dibujar</div>
+            <div class="feature-chip">🔷 Formas</div>
+            <div class="feature-chip">🖼️ Imágenes</div>
+            <div class="feature-chip">🔁 Rotar páginas</div>
+            <div class="feature-chip">⚡ Sin instalador</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor de páginas del PDF -->
+      <div id="pdf-container" class="pdf-container" style="display:none">
+        <!-- Las páginas se generan dinámicamente aquí -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ STATUS BAR ══ -->
+  <footer id="statusbar" class="statusbar">
+    <div class="status-left">
+      <span class="status-item" id="status-page">Sin documento</span>
+      <span class="status-sep">│</span>
+      <span class="status-item" id="status-tool">Herramienta: Selección</span>
+    </div>
+    <div class="status-center">
+      <span class="status-item" id="status-filename"></span>
+    </div>
+    <div class="status-right">
+      <span class="status-item" id="status-modified"></span>
+      <span class="status-sep">│</span>
+      <span class="status-item" id="status-zoom">100%</span>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════ MODALES ══ -->
+
+  <!-- Modal atajos de teclado -->
+  <div id="modal-shortcuts" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Atajos de teclado</h2>
+        <button class="modal-close" id="close-shortcuts-modal">✕</button>
+      </div>
+      <div class="modal-body shortcuts-grid">
+        <div class="shortcut-group">
+          <h3>Archivo</h3>
+          <div class="shortcut-row"><kbd>Ctrl+O</kbd><span>Abrir PDF</span></div>
+          <div class="shortcut-row"><kbd>Ctrl+S</kbd><span>Guardar</span></div>
+          <div class="shortcut-row"><kbd>Ctrl+Shift+S</kbd><span>Guardar como…</span></div>
+        </div>
+        <div class="shortcut-group">
+          <h3>Editar</h3>
+          <div class="shortcut-row"><kbd>Ctrl+Z</kbd><span>Deshacer</span></div>
+          <div class="shortcut-row"><kbd>Ctrl+Y</kbd><span>Rehacer</span></div>
+          <div class="shortcut-row"><kbd>Supr</kbd><span>Eliminar selección</span></div>
+          <div class="shortcut-row"><kbd>Esc</kbd><span>Cancelar / Selección</span></div>
+        </div>
+        <div class="shortcut-group">
+          <h3>Herramientas</h3>
+          <div class="shortcut-row"><kbd>S</kbd><span>Selección</span></div>
+          <div class="shortcut-row"><kbd>T</kbd><span>Texto</span></div>
+          <div class="shortcut-row"><kbd>H</kbd><span>Resaltado</span></div>
+          <div class="shortcut-row"><kbd>P</kbd><span>Lápiz</span></div>
+          <div class="shortcut-row"><kbd>F</kbd><span>Formas</span></div>
+          <div class="shortcut-row"><kbd>R</kbd><span>Tachar</span></div>
+          <div class="shortcut-row"><kbd>I</kbd><span>Insertar imagen</span></div>
+        </div>
+        <div class="shortcut-group">
+          <h3>Vista</h3>
+          <div class="shortcut-row"><kbd>Ctrl++</kbd><span>Acercar</span></div>
+          <div class="shortcut-row"><kbd>Ctrl+-</kbd><span>Alejar</span></div>
+          <div class="shortcut-row"><kbd>Ctrl+0</kbd><span>100%</span></div>
+          <div class="shortcut-row"><kbd>←/→</kbd><span>Página ant/sig</span></div>
+          <div class="shortcut-row"><kbd>F9</kbd><span>Miniaturas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Acerca de -->
+  <div id="modal-about" class="modal-overlay" style="display:none">
+    <div class="modal-box modal-box--small">
+      <div class="modal-header">
+        <h2>Acerca de PDF Editor</h2>
+        <button class="modal-close" id="close-about-modal">✕</button>
+      </div>
+      <div class="modal-body about-content">
+        <div class="about-icon">
+          <svg viewBox="0 0 60 60" fill="none"><rect x="5" y="3" width="37" height="50" rx="4" fill="#e06c75" opacity=".8"/><path d="M42 3l13 13H42V3z" fill="#fff" opacity=".3"/><path d="M12 25h26M12 32h20M12 39h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>PDF Editor v1.0</h3>
+        <p>Editor de PDF gratuito y portátil para uso personal.</p>
+        <p>Desarrollado con <strong>Electron</strong>, <strong>PDF.js</strong> y <strong>pdf-lib</strong>.</p>
+        <p style="opacity:.6;font-size:.85em">Procesamiento 100% local. Sin envío de datos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación toast -->
+  <div id="toast" class="toast" style="display:none">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- pdf-lib (global) -->
+  <script src="../node_modules/pdf-lib/dist/pdf-lib.min.js"></script>
+  <!-- Módulos propios -->
+  <script src="js/history.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pdfRenderer.js"></script>
+  <script src="js/annotationLayer.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/pageManager.js"></script>
+  <script src="js/pdfExporter.js"></script>
+  <!-- App principal (módulo ES para poder usar import()) -->
+  <script type="module">
+    // Configurar PDF.js worker antes de cargar app.js
+    import('../node_modules/pdfjs-dist/build/pdf.mjs').then(mod => {
+      window.pdfjsLib = mod;
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        '../node_modules/pdfjs-dist/build/pdf.worker.mjs';
+    });
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
